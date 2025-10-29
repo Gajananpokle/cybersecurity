@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Quiz - CyberGuard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Cybersecurity Quiz</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="phishing.html">Phishing Game</a>
+      <a href="password.html">Password Tester</a>
+      <a href="tips.html">Tips</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Answer these quick questions</h2>
+    <div id="quiz"></div>
+    <p id="quiz-result"></p>
+    <button id="submitBtn">Submit Quiz</button>
+  </main>
+
+  <script>
+    const quiz = [
+      { q: "What does HTTPS mean?", a: "Secure communication", o: ["HyperText Protocol", "Secure communication", "Server transfer"] },
+      { q: "Which is a strong password?", a: "A1b@2025", o: ["123456", "A1b@2025", "mypassword"] },
+      { q: "Which one is a phishing sign?", a: "Urgent payment request", o: ["Friendly email", "Urgent payment request", "Newsletter"] }
+    ];
+
+    const quizContainer = document.getElementById("quiz");
+    quiz.forEach((item, i) => {
+      const qDiv = document.createElement("div");
+      qDiv.innerHTML = `<h4>${i + 1}. ${item.q}</h4>`;
+      item.o.forEach(opt => {
+        qDiv.innerHTML += `<label><input type='radio' name='q${i}' value='${opt}'> ${opt}</label><br>`;
+      });
+      quizContainer.appendChild(qDiv);
+    });
+
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      let score = 0;
+      quiz.forEach((item, i) => {
+        const selected = document.querySelector(`input[name='q${i}']:checked`);
+        if (selected && selected.value === item.a) score++;
+      });
+      document.getElementById("quiz-result").textContent = `Your Score: ${score}/${quiz.length}`;
+    });
+  </script>
+</body>
+</html>
